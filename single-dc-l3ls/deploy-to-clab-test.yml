@@ -1,0 +1,30 @@
+---
+- name: Generate AVD node files for real devices (FABRIC only)
+  hosts: FABRIC
+  gather_facts: false
+  connection: local
+  tasks:
+    - name: Remove local containerlab output directories
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: absent
+      loop:
+        - "{{ playbook_dir }}/intended/containerlab"
+      run_once: true
+
+    - name: Create AVD node files for ContainerLab
+      ansible.builtin.import_role:
+        name: eos_designs_to_containerlab
+        tasks_from: create_avd_node_files
+      run_once: true
+
+- name: Generate ContainerLab topology (on localhost)
+  hosts: localhost
+  gather_facts: false
+  connection: local
+  tasks:
+    - name: Create and deploy containerlab topology
+      ansible.builtin.import_role:
+        name: eos_designs_to_containerlab
+        tasks_from: deploy
+      run_once: true

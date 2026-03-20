@@ -1,0 +1,10 @@
+---
+# Default gateway used for the management interface
+mgmt_gateway: 172.16.1.1
+
+management_eapi:
+  enabled: true
+
+sim_env: clab
+sim_ceos_version: "ceos:4.35.0F"   # match your image tag
+containerlab_dir: "{{ playbook_dir }}/intended/containerlab"  # ensure output path

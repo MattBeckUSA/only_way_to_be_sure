@@ -1,0 +1,18 @@
+---
+### group_vars/DC1.yml
+
+# OOB Management network default gateway
+mgmt_gateway: 172.16.100.1
+
+#### Override for vEOS/cEOS Lab Caveats ####
+p2p_uplinks_mtu: 1500
+
+management_eapi:
+  enabled: true
+
+sim_env: clab
+sim_ceos_version: ceos:4.33.0F   # Change to your imported image tag, e.g., ceos:4.28.0F
+containerlab_mgmt_network: 192.168.100.0/24   # Pick a free subnet
+containerlab_labname: l2ls-lab
+sim_topology_file_name: clab-l2ls.yml   # Output file name
+containerlab_runtime: docker   # or podman if you use that

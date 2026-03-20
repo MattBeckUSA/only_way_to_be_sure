@@ -1,0 +1,19 @@
+---
+- name: Show avd_to_containerlab default values
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  roles:
+    - eos_designs_to_containerlab
+  tasks:
+    - name: Debug all interesting variables
+      ansible.builtin.debug:
+        msg:
+          - "root_dir               = {{ root_dir }}"
+          - "output_dir              = {{ output_dir }}"
+          - "structured_dir          = {{ structured_dir }}"
+          - "containerlab_dir        = {{ containerlab_dir }}"
+          - "containerlab_mode       = {{ containerlab_mode }}"
+          - "containerlab_labname    = {{ containerlab_labname }}"
+          - "containerlab_deploy_on_hosts = {{ containerlab_deploy_on_hosts }}"
+          - "containerlab_runtime    = {{ containerlab_runtime | default('not set') }}"

@@ -1,0 +1,42 @@
+# inventory.yml
+FABRIC:
+  children:
+    DC1:
+      children:
+        DC1_SPINES:
+          hosts:
+            SPINE1:
+              ansible_host: 172.16.100.101
+            SPINE2:
+              ansible_host: 172.16.100.102
+        DC1_LEAFS:
+          hosts:
+            LEAF1:
+              ansible_host: 172.16.100.105
+            LEAF2:
+              ansible_host: 172.16.100.106
+            LEAF3:
+              ansible_host: 172.16.100.107
+            LEAF4:
+              ansible_host: 172.16.100.108
+    DC1_NETWORK_SERVICES:
+      children:
+        DC1_LEAFS:
+        DC1_SPINES:
+    DC1_ENDPOINTS:
+      children:
+        DC1_LEAFS:
+        DC1_SPINES:
+  SIMULATION:
+      hosts:
+        dummy-sim-host:   # Name doesn't matter; it's a placeholder
+          ansible_connection: local
+      vars:
+        sim_env: clab
+        sim_ceos_version: ceos:4.35.0F   # Must match your imported Docker image tag exactly!
+        containerlab_mgmt_network: 192.168.100.0/24
+        containerlab_labname: l2ls-lab
+        sim_topology_file_name: clab-l2ls.yml
+        containerlab_runtime: docker
+        containerlab_custom_interface_mapping: false   # If your cEOS < 4.28.0F; try true otherwise
+        # Add if needed: containerlab_vxlan_base: 10000  (avoid overlaps)

@@ -1,0 +1,11 @@
+root_dir: "{{ playbook_dir }}"   # playbook_dir is always the dir of the playbook you're running
+# or hardcode for safety:
+# root_dir: "/home/matt/labs/only_way_to_be_sure/single-dc-l3ls"
+clab-sim:
+  ansible_host: localhost
+  ansible_connection: local
+  management_interfaces:
+    - name: Management1
+      ip_address: 192.168.100.254/24   # Fake IP, doesn't matter
+      gateway: 192.168.100.1
+      type: oob
